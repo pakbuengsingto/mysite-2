@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ค้นหาข้อมูล</title>
+<style>
+  body { font-family: Arial; text-align: center; padding: 40px; }
+  input[type="tel"] { padding:10px; width:250px; text-align:center; font-size:16px; }
+  button { padding:10px 20px; font-size:16px; cursor:pointer; }
+  p { margin-top:20px; color:gray; }
+</style>
+</head>
+<body>
+
+<h2>ค้นหาข้อมูล</h2>
+
+<form id="searchForm">
+  <input 
+    name="idcard" 
+    type="tel" 
+    inputmode="numeric"
+    maxlength="13"
+    placeholder="เลขบัตร ปชช. 13 หลัก"
+    required
+  >
+  <br><br>
+  <input type="hidden" name="schoolid" value="24010089">
+  <button type="submit">ดาวน์โหลด PDF</button>
+</form>
+
+<p>* มือถือหรือคอมพิวเตอร์จะดาวน์โหลด PDF อัตโนมัติ</p>
+
+<script>
+document.getElementById('searchForm').addEventListener('submit', function(e){
+  e.preventDefault(); // ป้องกัน form submit ปกติ
+
+  const idcard = this.idcard.value.trim();
+  const schoolid = this.schoolid.value;
+
+  if(idcard.length !== 13){
+    alert('กรุณากรอกเลขบัตรประชาชน 13 หลัก');
+    return;
+  }
+
+  // สร้างลิงก์ดาวน์โหลด PDF ชัวร์
+  const form = document.createElement('form');
+  form.method = 'POST';
+  form.action = 'https://a2401.obec.expert/services';
+  form.target = '_blank';
+
+  const inputId = document.createElement('input');
+  inputId.type = 'hidden';
+  inputId.name = 'idcard';
+  inputId.value = idcard;
+
+  const inputSchool = document.createElement('input');
+  inputSchool.type = 'hidden';
+  inputSchool.name = 'schoolid';
+  inputSchool.value = schoolid;
+
+  form.appendChild(inputId);
+  form.appendChild(inputSchool);
+
+  document.body.appendChild(form);
+  form.submit();
+  document.body.removeChild(form);
+});
+</script>
+
+</body>
+</html>
